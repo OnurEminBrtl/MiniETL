@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="cm_MiniBI"
+  DTS:DTSID="{8109ED0F-F4D1-4F5E-8C55-6623143AE401}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=.\MSSQLSERVER02;Initial Catalog=MiniBI;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-SourceToSTG_definition-{8109ED0F-F4D1-4F5E-8C55-6623143AE401}.\MSSQLSERVER02.MiniBI;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

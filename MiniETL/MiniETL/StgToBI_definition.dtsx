@@ -1,0 +1,3053 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="7/29/2026 1:52:37 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-MFU0NIA"
+  DTS:CreatorName="DESKTOP-MFU0NIA\ASUS"
+  DTS:DTSID="{6BC93176-4006-4075-9FB4-A962B4BF2B93}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1055"
+  DTS:ObjectName="StgToBI_definition"
+  DTS:PackageType="5"
+  DTS:VersionBuild="43"
+  DTS:VersionGUID="{60BD20B5-5AA4-47D6-A7E6-AA2F1C394FD0}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Depo"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{8f3a2091-b381-4e62-8ba9-ff632516bef4}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Depo">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Depo\DFT Depo"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{ab5ed215-42d3-459c-9a3a-3f47298c4954}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT Depo"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Depo\DFT Depo\Derived Column"
+                  componentClassID="Microsoft.DerivedColumn"
+                  contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+                  name="Derived Column"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\Depo\DFT Depo\Derived Column.Inputs[Derived Column Input]"
+                      description="Input to the Derived Column Transformation"
+                      name="Derived Column Input">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Depo\DFT Depo\Derived Column.Outputs[Derived Column Output]"
+                      description="Default Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      name="Derived Column Output"
+                      synchronousInputId="Package\Depo\DFT Depo\Derived Column.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Depo\DFT Depo\Derived Column.Outputs[Derived Column Output].Columns[ETLDate]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\Depo\DFT Depo\Derived Column.Outputs[Derived Column Output].Columns[ETLDate]"
+                          name="ETLDate"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[GETDATE]()</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">GETDATE()</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Depo\DFT Depo\Derived Column.Outputs[Derived Column Error Output]"
+                      description="Error Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Derived Column Error Output"
+                      synchronousInputId="Package\Depo\DFT Depo\Derived Column.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Depo\DFT Depo\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Depo\DFT Depo\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Depo\DFT Depo\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Depo\DFT Depo\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Depo\DFT Depo\OLE DB Destination"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="OLE DB Destination"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[definition].[Depo]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1254</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Depo\DFT Depo\OLE DB Destination.Connections[OleDbConnection]"
+                      connectionManagerID="{8109ED0F-F4D1-4F5E-8C55-6623143AE401}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[cm_MiniBI]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Depo\DFT Depo\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Depo\DFT Depo\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SehirKod]"
+                          cachedCodepage="1254"
+                          cachedDataType="str"
+                          cachedLength="10"
+                          cachedName="SehirKod"
+                          externalMetadataColumnId="Package\Depo\DFT Depo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SehirKod]"
+                          lineageId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Output].Columns[SehirKod]" />
+                        <inputColumn
+                          refId="Package\Depo\DFT Depo\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ETLDate]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="ETLDate"
+                          externalMetadataColumnId="Package\Depo\DFT Depo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ETLDate]"
+                          lineageId="Package\Depo\DFT Depo\Derived Column.Outputs[Derived Column Output].Columns[ETLDate]" />
+                        <inputColumn
+                          refId="Package\Depo\DFT Depo\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DepoKod]"
+                          cachedCodepage="1254"
+                          cachedDataType="str"
+                          cachedLength="10"
+                          cachedName="DepoKod"
+                          externalMetadataColumnId="Package\Depo\DFT Depo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DepoKod]"
+                          lineageId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Output].Columns[DepoKod]" />
+                        <inputColumn
+                          refId="Package\Depo\DFT Depo\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DepoAd]"
+                          cachedDataType="wstr"
+                          cachedLength="50"
+                          cachedName="DepoAd"
+                          externalMetadataColumnId="Package\Depo\DFT Depo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DepoAd]"
+                          lineageId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Output].Columns[DepoAd]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Depo\DFT Depo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SehirKod]"
+                          codePage="1254"
+                          dataType="str"
+                          length="10"
+                          name="SehirKod" />
+                        <externalMetadataColumn
+                          refId="Package\Depo\DFT Depo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ETLDate]"
+                          dataType="dbTimeStamp"
+                          name="ETLDate" />
+                        <externalMetadataColumn
+                          refId="Package\Depo\DFT Depo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DepoID]"
+                          dataType="i4"
+                          name="DepoID" />
+                        <externalMetadataColumn
+                          refId="Package\Depo\DFT Depo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DepoKod]"
+                          codePage="1254"
+                          dataType="str"
+                          length="10"
+                          name="DepoKod" />
+                        <externalMetadataColumn
+                          refId="Package\Depo\DFT Depo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DepoAd]"
+                          dataType="wstr"
+                          length="50"
+                          name="DepoAd" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Depo\DFT Depo\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Depo\DFT Depo\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Depo\DFT Depo\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Depo\DFT Depo\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Depo\DFT Depo\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Depo\DFT Depo\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Depo\DFT Depo\OLE DB Source"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE DB Source"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DepoKod, DepoAd, SehirKod
+FROM definition.Depo;</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1254</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Depo\DFT Depo\OLE DB Source.Connections[OleDbConnection]"
+                      connectionManagerID="{E219386B-78FC-4381-ABE0-2315BBA1BE99}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[cm_MiniStaging]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Output].Columns[SehirKod]"
+                          codePage="1254"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SehirKod]"
+                          length="10"
+                          lineageId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Output].Columns[SehirKod]"
+                          name="SehirKod"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Output].Columns[DepoKod]"
+                          codePage="1254"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DepoKod]"
+                          length="10"
+                          lineageId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Output].Columns[DepoKod]"
+                          name="DepoKod"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Output].Columns[DepoAd]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DepoAd]"
+                          length="50"
+                          lineageId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Output].Columns[DepoAd]"
+                          name="DepoAd"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SehirKod]"
+                          codePage="1254"
+                          dataType="str"
+                          length="10"
+                          name="SehirKod" />
+                        <externalMetadataColumn
+                          refId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DepoKod]"
+                          codePage="1254"
+                          dataType="str"
+                          length="10"
+                          name="DepoKod" />
+                        <externalMetadataColumn
+                          refId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DepoAd]"
+                          dataType="wstr"
+                          length="50"
+                          name="DepoAd" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DepoKod]"
+                          codePage="1254"
+                          dataType="str"
+                          length="10"
+                          lineageId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DepoKod]"
+                          name="DepoKod" />
+                        <outputColumn
+                          refId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DepoAd]"
+                          dataType="wstr"
+                          length="50"
+                          lineageId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DepoAd]"
+                          name="DepoAd" />
+                        <outputColumn
+                          refId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SehirKod]"
+                          codePage="1254"
+                          dataType="str"
+                          length="10"
+                          lineageId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SehirKod]"
+                          name="SehirKod" />
+                        <outputColumn
+                          refId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Depo\DFT Depo.Paths[Derived Column Output]"
+                  endId="Package\Depo\DFT Depo\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  name="Derived Column Output"
+                  startId="Package\Depo\DFT Depo\Derived Column.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\Depo\DFT Depo.Paths[OLE DB Source Output]"
+                  endId="Package\Depo\DFT Depo\Derived Column.Inputs[Derived Column Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\Depo\DFT Depo\OLE DB Source.Outputs[OLE DB Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Depo\LogStart"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{7afd106b-a00b-4d26-904f-287e974c69e0}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="LogStart"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="4">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{8109ED0F-F4D1-4F5E-8C55-6623143AE401}"
+              SQLTask:SqlStatementSource="EXEC log.usp_LogETLRun 'StgToBI_definition', 'Depo', 'Started', NULL;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Depo\LogSuccess"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{cc65868e-a9f8-4042-9035-8d6f8d708a0a}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="LogSuccess"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="4">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{8109ED0F-F4D1-4F5E-8C55-6623143AE401}"
+              SQLTask:SqlStatementSource="EXEC log.usp_LogETLRun 'StgToBI_definition', 'Depo', 'Success', NULL;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Depo\Truncate"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{28722813-17c6-40d4-aa7a-27e3850452b8}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Truncate"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="4">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{8109ED0F-F4D1-4F5E-8C55-6623143AE401}"
+              SQLTask:SqlStatementSource="TRUNCATE TABLE definition.Depo;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Depo.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{F8422F4F-B011-4927-9F83-F99FA1E6958C}"
+          DTS:From="Package\Depo\Truncate"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Depo\DFT Depo" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Depo.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{8A0E30B7-7350-48AF-986C-DB92E7402225}"
+          DTS:From="Package\Depo\LogStart"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\Depo\Truncate" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Depo.PrecedenceConstraints[Constraint 2]"
+          DTS:CreationName=""
+          DTS:DTSID="{A477E07A-5B10-45A0-B040-278649B95E53}"
+          DTS:From="Package\Depo\DFT Depo"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 2"
+          DTS:To="Package\Depo\LogSuccess" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Magaza"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{E7BDBC17-53EC-4120-8066-166E2BED71A3}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Magaza">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Magaza\DFT Magaza"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{D933109E-4981-403F-BDAA-8465399E0E6A}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT Magaza"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Magaza\DFT Magaza\Derived Column"
+                  componentClassID="Microsoft.DerivedColumn"
+                  contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+                  name="Derived Column"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\Magaza\DFT Magaza\Derived Column.Inputs[Derived Column Input]"
+                      description="Input to the Derived Column Transformation"
+                      name="Derived Column Input">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Magaza\DFT Magaza\Derived Column.Outputs[Derived Column Output]"
+                      description="Default Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      name="Derived Column Output"
+                      synchronousInputId="Package\Magaza\DFT Magaza\Derived Column.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Magaza\DFT Magaza\Derived Column.Outputs[Derived Column Output].Columns[ETLDate]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\Magaza\DFT Magaza\Derived Column.Outputs[Derived Column Output].Columns[ETLDate]"
+                          name="ETLDate"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[GETDATE]()</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">GETDATE()</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Magaza\DFT Magaza\Derived Column.Outputs[Derived Column Error Output]"
+                      description="Error Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Derived Column Error Output"
+                      synchronousInputId="Package\Magaza\DFT Magaza\Derived Column.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Magaza\DFT Magaza\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Magaza\DFT Magaza\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Magaza\DFT Magaza\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Magaza\DFT Magaza\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Magaza\DFT Magaza\OLE DB Destination"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="OLE DB Destination"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[definition].[Magaza]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1254</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Magaza\DFT Magaza\OLE DB Destination.Connections[OleDbConnection]"
+                      connectionManagerID="{8109ED0F-F4D1-4F5E-8C55-6623143AE401}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[cm_MiniBI]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MagazaKod]"
+                          cachedCodepage="1254"
+                          cachedDataType="str"
+                          cachedLength="10"
+                          cachedName="MagazaKod"
+                          externalMetadataColumnId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MagazaKod]"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].Columns[MagazaKod]" />
+                        <inputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MagazaAd]"
+                          cachedDataType="wstr"
+                          cachedLength="100"
+                          cachedName="MagazaAd"
+                          externalMetadataColumnId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MagazaAd]"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].Columns[MagazaAd]" />
+                        <inputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SehirKod]"
+                          cachedCodepage="1254"
+                          cachedDataType="str"
+                          cachedLength="10"
+                          cachedName="SehirKod"
+                          externalMetadataColumnId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SehirKod]"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].Columns[SehirKod]" />
+                        <inputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[KanalKod]"
+                          cachedCodepage="1254"
+                          cachedDataType="str"
+                          cachedLength="20"
+                          cachedName="KanalKod"
+                          externalMetadataColumnId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[KanalKod]"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].Columns[KanalKod]" />
+                        <inputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[AcilisTarihi]"
+                          cachedDataType="wstr"
+                          cachedLength="10"
+                          cachedName="AcilisTarihi"
+                          externalMetadataColumnId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AcilisTarihi]"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].Columns[AcilisTarihi]" />
+                        <inputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[KapanisTarihi]"
+                          cachedDataType="wstr"
+                          cachedLength="10"
+                          cachedName="KapanisTarihi"
+                          externalMetadataColumnId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[KapanisTarihi]"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].Columns[KapanisTarihi]" />
+                        <inputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Durum]"
+                          cachedCodepage="1254"
+                          cachedDataType="str"
+                          cachedLength="20"
+                          cachedName="Durum"
+                          externalMetadataColumnId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Durum]"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].Columns[Durum]" />
+                        <inputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ETLDate]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="ETLDate"
+                          externalMetadataColumnId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ETLDate]"
+                          lineageId="Package\Magaza\DFT Magaza\Derived Column.Outputs[Derived Column Output].Columns[ETLDate]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MagazaKod]"
+                          codePage="1254"
+                          dataType="str"
+                          length="10"
+                          name="MagazaKod" />
+                        <externalMetadataColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MagazaAd]"
+                          dataType="wstr"
+                          length="100"
+                          name="MagazaAd" />
+                        <externalMetadataColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SehirKod]"
+                          codePage="1254"
+                          dataType="str"
+                          length="10"
+                          name="SehirKod" />
+                        <externalMetadataColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[KanalKod]"
+                          codePage="1254"
+                          dataType="str"
+                          length="20"
+                          name="KanalKod" />
+                        <externalMetadataColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AcilisTarihi]"
+                          dataType="wstr"
+                          length="10"
+                          name="AcilisTarihi" />
+                        <externalMetadataColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[KapanisTarihi]"
+                          dataType="wstr"
+                          length="10"
+                          name="KapanisTarihi" />
+                        <externalMetadataColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Durum]"
+                          codePage="1254"
+                          dataType="str"
+                          length="20"
+                          name="Durum" />
+                        <externalMetadataColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ETLDate]"
+                          dataType="dbTimeStamp"
+                          name="ETLDate" />
+                        <externalMetadataColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MagazaID]"
+                          dataType="i4"
+                          name="MagazaID" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Magaza\DFT Magaza\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Magaza\DFT Magaza\OLE DB Source"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE DB Source"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT MagazaKod, MagazaAd, SehirKod, KanalKod, AcilisTarihi, KapanisTarihi, Durum
+FROM definition.Magaza;</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1254</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Magaza\DFT Magaza\OLE DB Source.Connections[OleDbConnection]"
+                      connectionManagerID="{E219386B-78FC-4381-ABE0-2315BBA1BE99}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[cm_MiniStaging]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].Columns[MagazaKod]"
+                          codePage="1254"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MagazaKod]"
+                          length="10"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].Columns[MagazaKod]"
+                          name="MagazaKod"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].Columns[MagazaAd]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MagazaAd]"
+                          length="100"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].Columns[MagazaAd]"
+                          name="MagazaAd"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].Columns[SehirKod]"
+                          codePage="1254"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SehirKod]"
+                          length="10"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].Columns[SehirKod]"
+                          name="SehirKod"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].Columns[KanalKod]"
+                          codePage="1254"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[KanalKod]"
+                          length="20"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].Columns[KanalKod]"
+                          name="KanalKod"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].Columns[AcilisTarihi]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AcilisTarihi]"
+                          length="10"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].Columns[AcilisTarihi]"
+                          name="AcilisTarihi"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].Columns[KapanisTarihi]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[KapanisTarihi]"
+                          length="10"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].Columns[KapanisTarihi]"
+                          name="KapanisTarihi"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].Columns[Durum]"
+                          codePage="1254"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Durum]"
+                          length="20"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].Columns[Durum]"
+                          name="Durum"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MagazaKod]"
+                          codePage="1254"
+                          dataType="str"
+                          length="10"
+                          name="MagazaKod" />
+                        <externalMetadataColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MagazaAd]"
+                          dataType="wstr"
+                          length="100"
+                          name="MagazaAd" />
+                        <externalMetadataColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SehirKod]"
+                          codePage="1254"
+                          dataType="str"
+                          length="10"
+                          name="SehirKod" />
+                        <externalMetadataColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[KanalKod]"
+                          codePage="1254"
+                          dataType="str"
+                          length="20"
+                          name="KanalKod" />
+                        <externalMetadataColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AcilisTarihi]"
+                          dataType="wstr"
+                          length="10"
+                          name="AcilisTarihi" />
+                        <externalMetadataColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[KapanisTarihi]"
+                          dataType="wstr"
+                          length="10"
+                          name="KapanisTarihi" />
+                        <externalMetadataColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Durum]"
+                          codePage="1254"
+                          dataType="str"
+                          length="20"
+                          name="Durum" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MagazaKod]"
+                          codePage="1254"
+                          dataType="str"
+                          length="10"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MagazaKod]"
+                          name="MagazaKod" />
+                        <outputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MagazaAd]"
+                          dataType="wstr"
+                          length="100"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MagazaAd]"
+                          name="MagazaAd" />
+                        <outputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SehirKod]"
+                          codePage="1254"
+                          dataType="str"
+                          length="10"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SehirKod]"
+                          name="SehirKod" />
+                        <outputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[KanalKod]"
+                          codePage="1254"
+                          dataType="str"
+                          length="20"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[KanalKod]"
+                          name="KanalKod" />
+                        <outputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AcilisTarihi]"
+                          dataType="wstr"
+                          length="10"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AcilisTarihi]"
+                          name="AcilisTarihi" />
+                        <outputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[KapanisTarihi]"
+                          dataType="wstr"
+                          length="10"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[KapanisTarihi]"
+                          name="KapanisTarihi" />
+                        <outputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Durum]"
+                          codePage="1254"
+                          dataType="str"
+                          length="20"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Durum]"
+                          name="Durum" />
+                        <outputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Magaza\DFT Magaza.Paths[Derived Column Output]"
+                  endId="Package\Magaza\DFT Magaza\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  name="Derived Column Output"
+                  startId="Package\Magaza\DFT Magaza\Derived Column.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\Magaza\DFT Magaza.Paths[OLE DB Source Output]"
+                  endId="Package\Magaza\DFT Magaza\Derived Column.Inputs[Derived Column Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\Magaza\DFT Magaza\OLE DB Source.Outputs[OLE DB Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Magaza\LogStart"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{C4B2FB86-9E48-4E81-9D21-83B11AD09866}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="LogStart"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="3">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{8109ED0F-F4D1-4F5E-8C55-6623143AE401}"
+              SQLTask:SqlStatementSource="EXEC log.usp_LogETLRun 'StgToBI_definition', 'Magaza', 'Started', NULL;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Magaza\LogSuccess"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{F10C350E-AE6B-4FA2-BE47-2357839743CC}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="LogSuccess"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="3">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{8109ED0F-F4D1-4F5E-8C55-6623143AE401}"
+              SQLTask:SqlStatementSource="EXEC log.usp_LogETLRun 'StgToBI_definition', 'Magaza', 'Success', NULL;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Magaza\Truncate"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{860EBBCF-6E24-4166-91FD-78F2157FFB41}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Truncate"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="3">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{8109ED0F-F4D1-4F5E-8C55-6623143AE401}"
+              SQLTask:SqlStatementSource="TRUNCATE TABLE definition.Magaza;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Magaza.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{4577BFC5-3476-46AD-A429-515A4A3CE324}"
+          DTS:From="Package\Magaza\LogStart"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Magaza\Truncate" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Magaza.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{F385AAFA-8A1C-4675-8875-2A7938333A29}"
+          DTS:From="Package\Magaza\Truncate"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\Magaza\DFT Magaza" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Magaza.PrecedenceConstraints[Constraint 2]"
+          DTS:CreationName=""
+          DTS:DTSID="{D53F7853-A187-4713-91AA-0B025C0314D7}"
+          DTS:From="Package\Magaza\DFT Magaza"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 2"
+          DTS:To="Package\Magaza\LogSuccess" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Sezon"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{ccaa79db-ab0e-42a2-bf63-045fcbd5eefe}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Sezon">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Sezon\DFT Sezon"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{32616e38-c70c-476b-9e1c-8fce33f05a1d}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT Sezon"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Sezon\DFT Sezon\Derived Column"
+                  componentClassID="Microsoft.DerivedColumn"
+                  contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+                  name="Derived Column"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\Sezon\DFT Sezon\Derived Column.Inputs[Derived Column Input]"
+                      description="Input to the Derived Column Transformation"
+                      name="Derived Column Input">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Sezon\DFT Sezon\Derived Column.Outputs[Derived Column Output]"
+                      description="Default Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      name="Derived Column Output"
+                      synchronousInputId="Package\Sezon\DFT Sezon\Derived Column.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Sezon\DFT Sezon\Derived Column.Outputs[Derived Column Output].Columns[ETLDate]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\Sezon\DFT Sezon\Derived Column.Outputs[Derived Column Output].Columns[ETLDate]"
+                          name="ETLDate"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[GETDATE]()</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">GETDATE()</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Sezon\DFT Sezon\Derived Column.Outputs[Derived Column Error Output]"
+                      description="Error Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Derived Column Error Output"
+                      synchronousInputId="Package\Sezon\DFT Sezon\Derived Column.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Sezon\DFT Sezon\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Sezon\DFT Sezon\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Sezon\DFT Sezon\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Sezon\DFT Sezon\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Sezon\DFT Sezon\OLE DB Destination"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="OLE DB Destination"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[definition].[Sezon]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1254</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Sezon\DFT Sezon\OLE DB Destination.Connections[OleDbConnection]"
+                      connectionManagerID="{8109ED0F-F4D1-4F5E-8C55-6623143AE401}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[cm_MiniBI]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Sezon\DFT Sezon\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ETLDate]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="ETLDate"
+                          externalMetadataColumnId="Package\Sezon\DFT Sezon\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ETLDate]"
+                          lineageId="Package\Sezon\DFT Sezon\Derived Column.Outputs[Derived Column Output].Columns[ETLDate]" />
+                        <inputColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SezonKod]"
+                          cachedCodepage="1254"
+                          cachedDataType="str"
+                          cachedLength="10"
+                          cachedName="SezonKod"
+                          externalMetadataColumnId="Package\Sezon\DFT Sezon\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SezonKod]"
+                          lineageId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Output].Columns[SezonKod]" />
+                        <inputColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SezonAd]"
+                          cachedDataType="wstr"
+                          cachedLength="50"
+                          cachedName="SezonAd"
+                          externalMetadataColumnId="Package\Sezon\DFT Sezon\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SezonAd]"
+                          lineageId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Output].Columns[SezonAd]" />
+                        <inputColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[BaslangicTarihi]"
+                          cachedDataType="wstr"
+                          cachedLength="10"
+                          cachedName="BaslangicTarihi"
+                          externalMetadataColumnId="Package\Sezon\DFT Sezon\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BaslangicTarihi]"
+                          lineageId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Output].Columns[BaslangicTarihi]" />
+                        <inputColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[BitisTarihi]"
+                          cachedDataType="wstr"
+                          cachedLength="10"
+                          cachedName="BitisTarihi"
+                          externalMetadataColumnId="Package\Sezon\DFT Sezon\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BitisTarihi]"
+                          lineageId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Output].Columns[BitisTarihi]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ETLDate]"
+                          dataType="dbTimeStamp"
+                          name="ETLDate" />
+                        <externalMetadataColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SezonID]"
+                          dataType="i4"
+                          name="SezonID" />
+                        <externalMetadataColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SezonKod]"
+                          codePage="1254"
+                          dataType="str"
+                          length="10"
+                          name="SezonKod" />
+                        <externalMetadataColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SezonAd]"
+                          dataType="wstr"
+                          length="50"
+                          name="SezonAd" />
+                        <externalMetadataColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BaslangicTarihi]"
+                          dataType="wstr"
+                          length="10"
+                          name="BaslangicTarihi" />
+                        <externalMetadataColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BitisTarihi]"
+                          dataType="wstr"
+                          length="10"
+                          name="BitisTarihi" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Sezon\DFT Sezon\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Sezon\DFT Sezon\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Sezon\DFT Sezon\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Sezon\DFT Sezon\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Sezon\DFT Sezon\OLE DB Source"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE DB Source"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT SezonKod, SezonAd, BaslangicTarihi, BitisTarihi
+FROM definition.Sezon;</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1254</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Sezon\DFT Sezon\OLE DB Source.Connections[OleDbConnection]"
+                      connectionManagerID="{E219386B-78FC-4381-ABE0-2315BBA1BE99}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[cm_MiniStaging]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Output].Columns[SezonKod]"
+                          codePage="1254"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SezonKod]"
+                          length="10"
+                          lineageId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Output].Columns[SezonKod]"
+                          name="SezonKod"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Output].Columns[SezonAd]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SezonAd]"
+                          length="50"
+                          lineageId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Output].Columns[SezonAd]"
+                          name="SezonAd"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Output].Columns[BaslangicTarihi]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[BaslangicTarihi]"
+                          length="10"
+                          lineageId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Output].Columns[BaslangicTarihi]"
+                          name="BaslangicTarihi"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Output].Columns[BitisTarihi]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[BitisTarihi]"
+                          length="10"
+                          lineageId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Output].Columns[BitisTarihi]"
+                          name="BitisTarihi"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SezonKod]"
+                          codePage="1254"
+                          dataType="str"
+                          length="10"
+                          name="SezonKod" />
+                        <externalMetadataColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SezonAd]"
+                          dataType="wstr"
+                          length="50"
+                          name="SezonAd" />
+                        <externalMetadataColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[BaslangicTarihi]"
+                          dataType="wstr"
+                          length="10"
+                          name="BaslangicTarihi" />
+                        <externalMetadataColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[BitisTarihi]"
+                          dataType="wstr"
+                          length="10"
+                          name="BitisTarihi" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SezonKod]"
+                          codePage="1254"
+                          dataType="str"
+                          length="10"
+                          lineageId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SezonKod]"
+                          name="SezonKod" />
+                        <outputColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SezonAd]"
+                          dataType="wstr"
+                          length="50"
+                          lineageId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SezonAd]"
+                          name="SezonAd" />
+                        <outputColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[BaslangicTarihi]"
+                          dataType="wstr"
+                          length="10"
+                          lineageId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[BaslangicTarihi]"
+                          name="BaslangicTarihi" />
+                        <outputColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[BitisTarihi]"
+                          dataType="wstr"
+                          length="10"
+                          lineageId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[BitisTarihi]"
+                          name="BitisTarihi" />
+                        <outputColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Sezon\DFT Sezon.Paths[Derived Column Output]"
+                  endId="Package\Sezon\DFT Sezon\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  name="Derived Column Output"
+                  startId="Package\Sezon\DFT Sezon\Derived Column.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\Sezon\DFT Sezon.Paths[OLE DB Source Output]"
+                  endId="Package\Sezon\DFT Sezon\Derived Column.Inputs[Derived Column Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\Sezon\DFT Sezon\OLE DB Source.Outputs[OLE DB Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Sezon\LogStart"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{08bb4eca-cc22-4fc4-b65a-b75ab574bd15}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="LogStart"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="2">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{8109ED0F-F4D1-4F5E-8C55-6623143AE401}"
+              SQLTask:SqlStatementSource="EXEC log.usp_LogETLRun 'StgToBI_definition', 'Sezon', 'Started', NULL;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Sezon\LogSuccess"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{cd9f383c-5ef4-495b-89da-c5152f9f0aa2}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="LogSuccess"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="2">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{8109ED0F-F4D1-4F5E-8C55-6623143AE401}"
+              SQLTask:SqlStatementSource="EXEC log.usp_LogETLRun 'StgToBI_definition', 'Sezon', 'Success', NULL;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Sezon\Truncate"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{962117a5-1afb-4e9b-b6e8-6775628b5dac}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Truncate"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="2">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{8109ED0F-F4D1-4F5E-8C55-6623143AE401}"
+              SQLTask:SqlStatementSource="TRUNCATE TABLE definition.Sezon;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Sezon.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{7CB59D89-9ECE-437C-A782-DBB8D7186F11}"
+          DTS:From="Package\Sezon\LogStart"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Sezon\Truncate" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Sezon.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{DD0DF947-423C-4522-BB63-8BCDCFCD3DCD}"
+          DTS:From="Package\Sezon\Truncate"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\Sezon\DFT Sezon" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Sezon.PrecedenceConstraints[Constraint 2]"
+          DTS:CreationName=""
+          DTS:DTSID="{60089112-FE2E-4738-873B-0D5A96BE0B99}"
+          DTS:From="Package\Sezon\DFT Sezon"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 2"
+          DTS:To="Package\Sezon\LogSuccess" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Ulke"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{8d8fdd7c-563f-4282-b401-271bac7f5432}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Ulke">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Ulke\DFT Ulke"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{36eda1ac-28c5-4e0a-8c2a-154450d202ba}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT Ulke"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Ulke\DFT Ulke\Derived Column"
+                  componentClassID="Microsoft.DerivedColumn"
+                  contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+                  name="Derived Column"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\Ulke\DFT Ulke\Derived Column.Inputs[Derived Column Input]"
+                      description="Input to the Derived Column Transformation"
+                      name="Derived Column Input">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Ulke\DFT Ulke\Derived Column.Outputs[Derived Column Output]"
+                      description="Default Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      name="Derived Column Output"
+                      synchronousInputId="Package\Ulke\DFT Ulke\Derived Column.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Ulke\DFT Ulke\Derived Column.Outputs[Derived Column Output].Columns[ETLDate]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\Ulke\DFT Ulke\Derived Column.Outputs[Derived Column Output].Columns[ETLDate]"
+                          name="ETLDate"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[GETDATE]()</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">GETDATE()</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Ulke\DFT Ulke\Derived Column.Outputs[Derived Column Error Output]"
+                      description="Error Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Derived Column Error Output"
+                      synchronousInputId="Package\Ulke\DFT Ulke\Derived Column.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Ulke\DFT Ulke\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Ulke\DFT Ulke\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Ulke\DFT Ulke\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Ulke\DFT Ulke\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Ulke\DFT Ulke\OLE DB Destination"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="OLE DB Destination"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[definition].[Ulke]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1254</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Ulke\DFT Ulke\OLE DB Destination.Connections[OleDbConnection]"
+                      connectionManagerID="{8109ED0F-F4D1-4F5E-8C55-6623143AE401}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[cm_MiniBI]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Ulke\DFT Ulke\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Ulke\DFT Ulke\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ETLDate]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="ETLDate"
+                          externalMetadataColumnId="Package\Ulke\DFT Ulke\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ETLDate]"
+                          lineageId="Package\Ulke\DFT Ulke\Derived Column.Outputs[Derived Column Output].Columns[ETLDate]" />
+                        <inputColumn
+                          refId="Package\Ulke\DFT Ulke\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[UlkeKod]"
+                          cachedCodepage="1254"
+                          cachedDataType="str"
+                          cachedLength="10"
+                          cachedName="UlkeKod"
+                          externalMetadataColumnId="Package\Ulke\DFT Ulke\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UlkeKod]"
+                          lineageId="Package\Ulke\DFT Ulke\OLE DB Source.Outputs[OLE DB Source Output].Columns[UlkeKod]" />
+                        <inputColumn
+                          refId="Package\Ulke\DFT Ulke\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[UlkeAd]"
+                          cachedDataType="wstr"
+                          cachedLength="50"
+                          cachedName="UlkeAd"
+                          externalMetadataColumnId="Package\Ulke\DFT Ulke\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UlkeAd]"
+                          lineageId="Package\Ulke\DFT Ulke\OLE DB Source.Outputs[OLE DB Source Output].Columns[UlkeAd]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Ulke\DFT Ulke\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ETLDate]"
+                          dataType="dbTimeStamp"
+                          name="ETLDate" />
+                        <externalMetadataColumn
+                          refId="Package\Ulke\DFT Ulke\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UlkeID]"
+                          dataType="i4"
+                          name="UlkeID" />
+                        <externalMetadataColumn
+                          refId="Package\Ulke\DFT Ulke\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UlkeKod]"
+                          codePage="1254"
+                          dataType="str"
+                          length="10"
+                          name="UlkeKod" />
+                        <externalMetadataColumn
+                          refId="Package\Ulke\DFT Ulke\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UlkeAd]"
+                          dataType="wstr"
+                          length="50"
+                          name="UlkeAd" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Ulke\DFT Ulke\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Ulke\DFT Ulke\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Ulke\DFT Ulke\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Ulke\DFT Ulke\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Ulke\DFT Ulke\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Ulke\DFT Ulke\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Ulke\DFT Ulke\OLE DB Source"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE DB Source"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT UlkeKod, UlkeAd
+FROM definition.Ulke;</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1254</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Ulke\DFT Ulke\OLE DB Source.Connections[OleDbConnection]"
+                      connectionManagerID="{E219386B-78FC-4381-ABE0-2315BBA1BE99}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[cm_MiniStaging]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Ulke\DFT Ulke\OLE DB Source.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Ulke\DFT Ulke\OLE DB Source.Outputs[OLE DB Source Output].Columns[UlkeKod]"
+                          codePage="1254"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Ulke\DFT Ulke\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UlkeKod]"
+                          length="10"
+                          lineageId="Package\Ulke\DFT Ulke\OLE DB Source.Outputs[OLE DB Source Output].Columns[UlkeKod]"
+                          name="UlkeKod"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Ulke\DFT Ulke\OLE DB Source.Outputs[OLE DB Source Output].Columns[UlkeAd]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Ulke\DFT Ulke\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UlkeAd]"
+                          length="50"
+                          lineageId="Package\Ulke\DFT Ulke\OLE DB Source.Outputs[OLE DB Source Output].Columns[UlkeAd]"
+                          name="UlkeAd"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Ulke\DFT Ulke\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UlkeKod]"
+                          codePage="1254"
+                          dataType="str"
+                          length="10"
+                          name="UlkeKod" />
+                        <externalMetadataColumn
+                          refId="Package\Ulke\DFT Ulke\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UlkeAd]"
+                          dataType="wstr"
+                          length="50"
+                          name="UlkeAd" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Ulke\DFT Ulke\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Ulke\DFT Ulke\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UlkeKod]"
+                          codePage="1254"
+                          dataType="str"
+                          length="10"
+                          lineageId="Package\Ulke\DFT Ulke\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UlkeKod]"
+                          name="UlkeKod" />
+                        <outputColumn
+                          refId="Package\Ulke\DFT Ulke\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UlkeAd]"
+                          dataType="wstr"
+                          length="50"
+                          lineageId="Package\Ulke\DFT Ulke\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UlkeAd]"
+                          name="UlkeAd" />
+                        <outputColumn
+                          refId="Package\Ulke\DFT Ulke\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Ulke\DFT Ulke\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Ulke\DFT Ulke\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Ulke\DFT Ulke\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Ulke\DFT Ulke.Paths[Derived Column Output]"
+                  endId="Package\Ulke\DFT Ulke\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  name="Derived Column Output"
+                  startId="Package\Ulke\DFT Ulke\Derived Column.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\Ulke\DFT Ulke.Paths[OLE DB Source Output]"
+                  endId="Package\Ulke\DFT Ulke\Derived Column.Inputs[Derived Column Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\Ulke\DFT Ulke\OLE DB Source.Outputs[OLE DB Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Ulke\LogStart"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{fee0e4b9-9c3a-4c3a-b743-7bfae360ee3e}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="LogStart"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{8109ED0F-F4D1-4F5E-8C55-6623143AE401}"
+              SQLTask:SqlStatementSource="EXEC log.usp_LogETLRun 'StgToBI_definition', 'Ulke', 'Started', NULL;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Ulke\LogSuccess"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{39d8d906-c11c-4f17-880a-43bcf16c985b}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="LogSuccess"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{8109ED0F-F4D1-4F5E-8C55-6623143AE401}"
+              SQLTask:SqlStatementSource="EXEC log.usp_LogETLRun 'StgToBI_definition', 'Ulke', 'Success', NULL;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Ulke\Truncate"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{87fff86a-4377-4bb3-9486-1fdd57bcb6a4}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Truncate"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{8109ED0F-F4D1-4F5E-8C55-6623143AE401}"
+              SQLTask:SqlStatementSource="TRUNCATE TABLE definition.Ulke;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Ulke.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{D339D909-C5A4-42F1-B540-4F3D70750FD0}"
+          DTS:From="Package\Ulke\LogStart"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Ulke\Truncate" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Ulke.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{1403311A-4BA0-4A2C-B8D3-F6A9FADA546F}"
+          DTS:From="Package\Ulke\Truncate"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\Ulke\DFT Ulke" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Ulke.PrecedenceConstraints[Constraint 2]"
+          DTS:CreationName=""
+          DTS:DTSID="{BC1523B9-88C6-45CA-83E1-644A045CF368}"
+          DTS:From="Package\Ulke\DFT Ulke"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 2"
+          DTS:To="Package\Ulke\LogSuccess" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Urun"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{2a00a5dc-2971-4ff0-87c6-f0d96cb21c73}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Urun">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Urun\Execute SQL Task"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{14EC28B6-35CF-4449-9E3F-A51084F45588}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Execute SQL Task"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{8109ED0F-F4D1-4F5E-8C55-6623143AE401}"
+              SQLTask:SqlStatementSource="EXEC definition.usp_Load_Urun;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Urun\LogStart"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{6a16d7fb-57f9-45c9-a41d-502ed86dc38c}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="LogStart"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{8109ED0F-F4D1-4F5E-8C55-6623143AE401}"
+              SQLTask:SqlStatementSource="EXEC log.usp_LogETLRun 'StgToBI_definition', 'Urun', 'Started', NULL;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Urun\LogSuccess"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{611edbaa-d281-4e02-af6f-34acfa698b98}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="LogSuccess"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{8109ED0F-F4D1-4F5E-8C55-6623143AE401}"
+              SQLTask:SqlStatementSource="EXEC log.usp_LogETLRun 'StgToBI_definition', 'Urun', 'Success', NULL;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Urun.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{C1156734-FDD6-4118-BBFA-E3D609424A2C}"
+          DTS:From="Package\Urun\LogStart"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Urun\Execute SQL Task" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Urun.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{FE55DA6F-AE5D-4EF1-A668-44D7B47BC0C4}"
+          DTS:From="Package\Urun\Execute SQL Task"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\Urun\LogSuccess" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="64" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="126,42"
+          Id="Package\Depo\DFT Depo"
+          TopLeft="453,27" />
+        <NodeLayout
+          Size="119,42"
+          Id="Package\Depo\LogStart"
+          TopLeft="38,27" />
+        <NodeLayout
+          Size="133,42"
+          Id="Package\Depo\LogSuccess"
+          TopLeft="643,28" />
+        <NodeLayout
+          Size="121,42"
+          Id="Package\Depo\Truncate"
+          TopLeft="244,30" />
+        <EdgeLayout
+          Id="Package\Depo.PrecedenceConstraints[Constraint]"
+          TopLeft="365,49.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="88,0"
+              Start="0,0"
+              End="80.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="80.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Depo.PrecedenceConstraints[Constraint 1]"
+          TopLeft="157,49.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="87,0"
+              Start="0,0"
+              End="79.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="79.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Depo.PrecedenceConstraints[Constraint 2]"
+          TopLeft="579,48.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="64,0"
+              Start="0,0"
+              End="56.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="56.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="961,215"
+          Size="961,258"
+          Id="Package\Depo"
+          TopLeft="74,597" />
+        <NodeLayout
+          Size="137,42"
+          Id="Package\Magaza\DFT Magaza"
+          TopLeft="453,27" />
+        <NodeLayout
+          Size="119,42"
+          Id="Package\Magaza\LogStart"
+          TopLeft="38,27" />
+        <NodeLayout
+          Size="133,42"
+          Id="Package\Magaza\LogSuccess"
+          TopLeft="643,28" />
+        <NodeLayout
+          Size="121,42"
+          Id="Package\Magaza\Truncate"
+          TopLeft="245,30" />
+        <EdgeLayout
+          Id="Package\Magaza.PrecedenceConstraints[Constraint]"
+          TopLeft="157,49.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="88,0"
+              Start="0,0"
+              End="80.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="80.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Magaza.PrecedenceConstraints[Constraint 1]"
+          TopLeft="366,49.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="87,0"
+              Start="0,0"
+              End="79.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="79.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Magaza.PrecedenceConstraints[Constraint 2]"
+          TopLeft="590,48.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="53,0"
+              Start="0,0"
+              End="45.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="45.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="961,215"
+          Size="961,258"
+          Id="Package\Magaza"
+          TopLeft="70,40" />
+        <NodeLayout
+          Size="129,42"
+          Id="Package\Sezon\DFT Sezon"
+          TopLeft="453,27" />
+        <NodeLayout
+          Size="119,42"
+          Id="Package\Sezon\LogStart"
+          TopLeft="38,27" />
+        <NodeLayout
+          Size="133,42"
+          Id="Package\Sezon\LogSuccess"
+          TopLeft="643,28" />
+        <NodeLayout
+          Size="121,42"
+          Id="Package\Sezon\Truncate"
+          TopLeft="245,30" />
+        <EdgeLayout
+          Id="Package\Sezon.PrecedenceConstraints[Constraint]"
+          TopLeft="157,49.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="88,0"
+              Start="0,0"
+              End="80.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="80.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Sezon.PrecedenceConstraints[Constraint 1]"
+          TopLeft="366,49.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="87,0"
+              Start="0,0"
+              End="79.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="79.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Sezon.PrecedenceConstraints[Constraint 2]"
+          TopLeft="582,48.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="61,0"
+              Start="0,0"
+              End="53.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="53.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="961,215"
+          Size="961,258"
+          Id="Package\Sezon"
+          TopLeft="72,322" />
+        <NodeLayout
+          Size="122,42"
+          Id="Package\Ulke\DFT Ulke"
+          TopLeft="453,27" />
+        <NodeLayout
+          Size="119,42"
+          Id="Package\Ulke\LogStart"
+          TopLeft="38,27" />
+        <NodeLayout
+          Size="133,42"
+          Id="Package\Ulke\LogSuccess"
+          TopLeft="642,28" />
+        <NodeLayout
+          Size="121,42"
+          Id="Package\Ulke\Truncate"
+          TopLeft="245,30" />
+        <EdgeLayout
+          Id="Package\Ulke.PrecedenceConstraints[Constraint]"
+          TopLeft="157,49.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="88,0"
+              Start="0,0"
+              End="80.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="80.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Ulke.PrecedenceConstraints[Constraint 1]"
+          TopLeft="366,49.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="87,0"
+              Start="0,0"
+              End="79.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="79.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Ulke.PrecedenceConstraints[Constraint 2]"
+          TopLeft="575,48.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="67,0"
+              Start="0,0"
+              End="59.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="59.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="961,215"
+          Size="961,258"
+          Id="Package\Ulke"
+          TopLeft="75,873" />
+        <NodeLayout
+          Size="163,42"
+          Id="Package\Urun\Execute SQL Task"
+          TopLeft="249,30" />
+        <NodeLayout
+          Size="119,42"
+          Id="Package\Urun\LogStart"
+          TopLeft="38,27" />
+        <NodeLayout
+          Size="133,42"
+          Id="Package\Urun\LogSuccess"
+          TopLeft="528,31" />
+        <EdgeLayout
+          Id="Package\Urun.PrecedenceConstraints[Constraint]"
+          TopLeft="157,49.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="92,0"
+              Start="0,0"
+              End="84.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="84.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Urun.PrecedenceConstraints[Constraint 1]"
+          TopLeft="412,51.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="116,0"
+              Start="0,0"
+              End="108.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="108.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="961,215"
+          Size="961,258"
+          Id="Package\Urun"
+          TopLeft="77,1153" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Depo\DFT Depo">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Depo\DFT Depo\OLE DB Destination"
+          TopLeft="530,72" />
+        <NodeLayout
+          Size="154,42"
+          Id="Package\Depo\DFT Depo\Derived Column"
+          TopLeft="302,71" />
+        <NodeLayout
+          Size="150,42"
+          Id="Package\Depo\DFT Depo\OLE DB Source"
+          TopLeft="88,72" />
+        <EdgeLayout
+          Id="Package\Depo\DFT Depo.Paths[OLE DB Source Output]"
+          TopLeft="238,92.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="64,0"
+              Start="0,0"
+              End="56.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="56.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Depo\DFT Depo.Paths[Derived Column Output]"
+          TopLeft="456,92.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="74,0"
+              Start="0,0"
+              End="66.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="66.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Depo\DFT Depo\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Depo\DFT Depo\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Magaza\DFT Magaza">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Magaza\DFT Magaza\OLE DB Destination"
+          TopLeft="531,72" />
+        <NodeLayout
+          Size="150,42"
+          Id="Package\Magaza\DFT Magaza\OLE DB Source"
+          TopLeft="88,72" />
+        <NodeLayout
+          Size="154,42"
+          Id="Package\Magaza\DFT Magaza\Derived Column"
+          TopLeft="302,71" />
+        <EdgeLayout
+          Id="Package\Magaza\DFT Magaza.Paths[OLE DB Source Output]"
+          TopLeft="238,92.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="64,0"
+              Start="0,0"
+              End="56.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="56.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Magaza\DFT Magaza.Paths[Derived Column Output]"
+          TopLeft="456,92.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="75,0"
+              Start="0,0"
+              End="67.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="67.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Magaza\DFT Magaza\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Magaza\DFT Magaza\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Sezon\DFT Sezon">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Sezon\DFT Sezon\OLE DB Destination"
+          TopLeft="531,72" />
+        <NodeLayout
+          Size="154,42"
+          Id="Package\Sezon\DFT Sezon\Derived Column"
+          TopLeft="302,71" />
+        <NodeLayout
+          Size="150,42"
+          Id="Package\Sezon\DFT Sezon\OLE DB Source"
+          TopLeft="88,72" />
+        <EdgeLayout
+          Id="Package\Sezon\DFT Sezon.Paths[OLE DB Source Output]"
+          TopLeft="238,92.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="64,0"
+              Start="0,0"
+              End="56.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="56.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Sezon\DFT Sezon.Paths[Derived Column Output]"
+          TopLeft="456,92.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="75,0"
+              Start="0,0"
+              End="67.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="67.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Sezon\DFT Sezon\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Sezon\DFT Sezon\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Ulke\DFT Ulke">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Ulke\DFT Ulke\OLE DB Destination"
+          TopLeft="531,72" />
+        <NodeLayout
+          Size="154,42"
+          Id="Package\Ulke\DFT Ulke\Derived Column"
+          TopLeft="302,71" />
+        <NodeLayout
+          Size="150,42"
+          Id="Package\Ulke\DFT Ulke\OLE DB Source"
+          TopLeft="88,72" />
+        <EdgeLayout
+          Id="Package\Ulke\DFT Ulke.Paths[OLE DB Source Output]"
+          TopLeft="238,92.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="64,0"
+              Start="0,0"
+              End="56.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="56.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Ulke\DFT Ulke.Paths[Derived Column Output]"
+          TopLeft="456,92.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="75,0"
+              Start="0,0"
+              End="67.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="67.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Ulke\DFT Ulke\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Ulke\DFT Ulke\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

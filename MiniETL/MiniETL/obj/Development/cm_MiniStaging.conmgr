@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="cm_MiniStaging"
+  DTS:DTSID="{E219386B-78FC-4381-ABE0-2315BBA1BE99}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=.\MSSQLSERVER02;Initial Catalog=MiniStaging;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-SourceToSTG_definition-{E219386B-78FC-4381-ABE0-2315BBA1BE99}.\MSSQLSERVER02.MiniStaging;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
